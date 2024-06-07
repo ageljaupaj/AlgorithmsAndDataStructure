@@ -1,0 +1,4 @@
+automake-1.16
+*.csv
+mergeSortTest.dSYM
+quickSort.dSYM
