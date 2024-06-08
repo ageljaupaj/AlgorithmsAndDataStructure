@@ -46,6 +46,22 @@ void test_OrderByFloat(void) {
     quick_sort((void **)intRows, 2, compareRows, FLOAT);
     TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 2, compareRows, INT));
 }
+void test_Empty(void) {
+    Row **intRows = malloc(2 * sizeof(Row *));
+    Row row1 = {};
+    intRows[0] = malloc(sizeof(Row));
+    memcpy(intRows[0], &row1, sizeof(Row));
+    quick_sort((void **)intRows, 2, compareRows, FLOAT);
+    TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 0, compareRows, INT));
+}
+void test_OneRow(void) {
+    Row **intRows = malloc(2 * sizeof(Row *));
+    Row row1 = {1, "abc", 3, 4.5};
+    intRows[0] = malloc(sizeof(Row));
+    memcpy(intRows[0], &row1, sizeof(Row));
+    quick_sort((void **)intRows, 2, compareRows, FLOAT);
+    TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 1, compareRows, INT));
+}
 void test_QuickSort(void) {
 }
 
@@ -55,7 +71,8 @@ int main(void) {
     RUN_TEST(test_OrderByString);
     RUN_TEST(test_OrderByFloat);
     RUN_TEST(test_QuickSort);
-
+    RUN_TEST(test_Empty);
+    RUN_TEST(test_OneRow);
     return UNITY_END();
 }
 

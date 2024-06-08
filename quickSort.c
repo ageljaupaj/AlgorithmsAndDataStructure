@@ -1,6 +1,6 @@
-// #include <stdio.h>
-// #include <stdlib.h>
-// #include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 // #include "quickSort.h"
 
 // static int compareRows(const void *a, const void *b, enum SortType sortType) {
@@ -20,7 +20,7 @@
 // }
 
 
-// int main() {
+int main() {return 0;}
 //     //starting time dhe ne fund kur mbaron ending time. he ne fund ending time - starting time dhe bj stamp(ne sekonda)
 //     FILE *file = fopen("test.csv", "r+");
 //     if (file == NULL) {
