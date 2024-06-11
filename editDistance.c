@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_LEN 100
+
 
 int min(int a, int b, int c) {
     int min = a;
@@ -31,17 +31,4 @@ int edit_distance_recursive(const char *s1, const char *s2, int m, int n) {
 
 int edit_distance(const char *s1, const char* s2) {
     return edit_distance_recursive(s1, s2, strlen(s1), strlen(s2));
-}
-
-int main() {
-    char s1[MAX_LEN], s2[MAX_LEN];
-    printf("Enter first string: ");
-    scanf("%s", s1);
-    printf("Enter second string: ");
-    scanf("%s", s2);
-
-    int distance = edit_distance(s1, s2);
-    printf("Edit distance between \"%s\" and \"%s\" is %d\n", s1, s2, distance);
-
-    return 0;
 }
