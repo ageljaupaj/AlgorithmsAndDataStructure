@@ -3,3 +3,4 @@ automake-1.16
 mergeSortTest.dSYM
 quickSort.dSYM
 *.txt
+.DS_Store
