@@ -62,15 +62,12 @@ void test_OneRow(void) {
     quick_sort((void **)intRows, 2, compareRows, FLOAT);
     TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 1, compareRows, INT));
 }
-void test_QuickSort(void) {
-}
 
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_OrderByInteger);
     RUN_TEST(test_OrderByString);
     RUN_TEST(test_OrderByFloat);
-    RUN_TEST(test_QuickSort);
     RUN_TEST(test_Empty);
     RUN_TEST(test_OneRow);
     return UNITY_END();
