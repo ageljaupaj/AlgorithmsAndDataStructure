@@ -1,0 +1,6 @@
+automake-1.16
+*.csv
+mergeSort.dSYM
+quickSort.dSYM
+*.txt
+.DS_Store
