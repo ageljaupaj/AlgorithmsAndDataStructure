@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "../mergeSortTest.h"
+#include "../mergeSort.h"
 
 int main() {
     char inputFileName[100];

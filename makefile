@@ -6,10 +6,10 @@ quickRun:
 	./qMain
 
 mergeTest:
-	gcc test/mergeTest.c test/unity.c mergeSortTest.c -o test/mergeTest && ./test/mergeTest
+	gcc test/mergeTest.c test/unity.c mergeSort.c -o test/mergeTest && ./test/mergeTest
 	
 mergeRun:
-	gcc test/mMain.c mergeSortTest.c -o mMain
+	gcc test/mMain.c mergeSort.c -o mMain
 	./mMain
 
 distanceTest:

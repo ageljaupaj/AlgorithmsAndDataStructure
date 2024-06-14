@@ -1,7 +1,7 @@
 #include "unity.h"
 #include <string.h>
 #include <stdlib.h>
-#include "../mergeSortTest.h"
+#include "../mergeSort.h"
 
 unsigned int is_ordered(void **base, size_t nitems, int (*compar)(const void *, const void*, enum SortType), enum SortType sortType);
 

@@ -9,8 +9,8 @@
                Il quick sort era un po' più veloce del merge sort.
                Per fare il sort degli interi ha impiegato circa 18 secondi ed è stato un po' più lento per i float e ancora di più per le stringhe.
 
-- `mergeSortTest.c` -> logica del merge sort
-- `mergeSortTest.h`
+- `mergeSort.c` -> logica del merge sort
+- `mergeSort.h`
 - `mergeTest.c` -> unit tests
 - `mMain.c` -> main del codice merge sort per il file `records.csv`
                Un po' più lento del quick sort.

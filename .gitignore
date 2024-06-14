@@ -1,6 +1,6 @@
 automake-1.16
 *.csv
-mergeSortTest.dSYM
+mergeSort.dSYM
 quickSort.dSYM
 *.txt
 .DS_Store
