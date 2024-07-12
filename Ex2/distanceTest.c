@@ -1,7 +1,7 @@
-#include "unity.h"
+#include "../test/unity.h"
 #include <string.h>
 #include <stdlib.h>
-#include "../editDistance.h"
+#include "editDistance.h"
 
 void setUp(void) {
 }

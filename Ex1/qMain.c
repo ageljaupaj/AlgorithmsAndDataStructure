@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include "../qSortCD.h"
+#include "qSortCD.h"
 
 
 

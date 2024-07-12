@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <ctype.h>
-#include "../editDistance.h"
+#include "editDistance.h"
 
 #define MAX_LEN 100
 

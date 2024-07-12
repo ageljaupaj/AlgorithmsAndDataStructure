@@ -1,7 +1,7 @@
-#include "unity.h"
+#include "../test/unity.h"
 #include <string.h>
 #include <stdlib.h>
-#include "../mergeSort.h"
+#include "qSortCD.h"
 
 unsigned int is_ordered(void **base, size_t nitems, int (*compar)(const void *, const void*, enum SortType), enum SortType sortType);
 
@@ -21,7 +21,7 @@ void test_OrderByInteger(void) {
     intRows[1] = malloc(sizeof(Row));
     memcpy(intRows[0], &row1, sizeof(Row));
     memcpy(intRows[1], &row2, sizeof(Row));
-    merge_sort((void **)intRows, 2, compareRows, INT);
+    quick_sort((void **)intRows, 2, compareRows, INT);
     TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 2, compareRows, INT));
 }
 void test_OrderByString(void) {
@@ -32,7 +32,7 @@ void test_OrderByString(void) {
     intRows[1] = malloc(sizeof(Row));
     memcpy(intRows[0], &row1, sizeof(Row));
     memcpy(intRows[1], &row2, sizeof(Row));
-    merge_sort((void **)intRows, 2, compareRows, STRING);
+    quick_sort((void **)intRows, 2, compareRows, STRING);
     TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 2, compareRows, INT));
 }
 void test_OrderByFloat(void) {
@@ -43,12 +43,12 @@ void test_OrderByFloat(void) {
     intRows[1] = malloc(sizeof(Row));
     memcpy(intRows[0], &row1, sizeof(Row));
     memcpy(intRows[1], &row2, sizeof(Row));
-    merge_sort((void **)intRows, 2, compareRows, FLOAT);
+    quick_sort((void **)intRows, 2, compareRows, FLOAT);
     TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 2, compareRows, INT));
 }
 void test_Empty(void) {
     Row **intRows = malloc(0 * sizeof(Row *)); 
-    merge_sort((void **)intRows, 0, compareRows, FLOAT);
+    quick_sort((void **)intRows, 0, compareRows, FLOAT);
     TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 0, compareRows, INT));
     free(intRows); 
 }
@@ -57,7 +57,7 @@ void test_OneRow(void) {
     Row row1 = {1, "abc", 3, 4.5};
     intRows[0] = malloc(sizeof(Row));
     memcpy(intRows[0], &row1, sizeof(Row));
-    merge_sort((void **)intRows, 1, compareRows, FLOAT);
+    quick_sort((void **)intRows, 1, compareRows, FLOAT);
     TEST_ASSERT_EQUAL_INT(1, is_ordered((void **)intRows, 1, compareRows, INT));
     free(intRows[0]); 
     free(intRows);    
@@ -88,3 +88,4 @@ unsigned int is_ordered(void **base, size_t nitems, int (*compar)(const void *, 
     }
     return is_ordered;
 }
+
