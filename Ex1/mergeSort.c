@@ -4,158 +4,69 @@
 #include <time.h>
 #include "mergeSort.h"
 
-
-
+// Funzione di confronto tra due righe, in base al tipo di ordinamento
 int compareRows(const void *a, const void *b, enum SortType sortType) {
     const Row *rowA = *(const Row **)a;
     const Row *rowB = *(const Row **)b;
 
+    // Confronto basato sul tipo di ordinamento
     switch (sortType) {
         case INT:
-            return rowA->int2 - rowB->int2;
+            return rowA->int2 - rowB->int2; // Confronto sui valori interi
         case FLOAT:
-            if (rowA->float1 < rowB->float1) return -1;
+            if (rowA->float1 < rowB->float1) return -1; // Confronto sui valori float
             if (rowA->float1 > rowB->float1) return 1;
             return 0;
         case STRING:
-            return strcmp(rowA->string, rowB->string);
+            return strcmp(rowA->string, rowB->string); // Confronto sui valori stringa
         default:
-            return 0;
+            return 0; // Caso di default
     }
 }
 
-// int main() {
-//     char inputFileName[100];
-//     printf("Enter input file name: ");
-//     scanf("%s", inputFileName);
-
-//     FILE *inputFile = fopen(inputFileName, "r");
-//     if (inputFile == NULL) {
-//         perror("Error opening input file");
-//         exit(EXIT_FAILURE);
-//     }
-
-//     int numOutputFiles;
-//     printf("How many CSV files do you want to create for this file: ");
-//     scanf("%d", &numOutputFiles);
-
-//     char outputFileName[100];
-//     enum SortType sortTypes[numOutputFiles];
-
-//     for (int i = 0; i < numOutputFiles; i++) {
-//         printf("Enter sort type (0 for INT, 1 for FLOAT, 2 for STRING) for sort %d: ", i + 1);
-//         scanf("%d", &sortTypes[i]);
-//     }
-
-//     size_t maxRows = 20000000;
-//     Row **rows = malloc(maxRows * sizeof(Row *));
-//     if (rows == NULL) {
-//         perror("Memory allocation error");
-//         fclose(inputFile);
-//         exit(EXIT_FAILURE);
-//     }
-
-//     size_t numRows = 0;
-//     while (numRows < maxRows) {
-//         rows[numRows] = malloc(sizeof(Row));
-//         if (rows[numRows] == NULL) {
-//             perror("Memory allocation error");
-//             fclose(inputFile);
-//             exit(EXIT_FAILURE);
-//         }
-//         int result = fscanf(inputFile, "%d,%99[^,],%d,%f\n", &rows[numRows]->int1, rows[numRows]->string, &rows[numRows]->int2, &rows[numRows]->float1);
-//         if (result == EOF) {
-//             break;
-//         } else if (result != 4) {
-//             printf("Incomplete or incorrectly formatted row at line %zu\n", numRows + 1);
-//             perror("Memory allocation error");
-//             fclose(inputFile);
-//             exit(EXIT_FAILURE);
-//         }
-//         numRows++;
-//     }
-
-//     fclose(inputFile);
-
-//     for (int i = 0; i < numOutputFiles; i++) {
-//         clock_t start = clock();
-
-//         merge_sort((void **)rows, numRows, compareRows, sortTypes[i]);
-
-//         clock_t end = clock();
-//         double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
-
-//         const char* sortTypeName;
-//         switch (sortTypes[i]) {
-//             case INT:
-//                 sortTypeName = "INT";
-//                 break;
-//             case FLOAT:
-//                 sortTypeName = "FLOAT";
-//                 break;
-//             case STRING:
-//                 sortTypeName = "STRING";
-//                 break;
-//             default:
-//                 sortTypeName = "UNKNOWN";
-//         }
-
-//         printf("Time taken for sort %d (%s): %.2f seconds\n", i + 1, sortTypeName, time_spent);
-
-//         snprintf(outputFileName, sizeof(outputFileName), "%s_sorted_%d.csv", inputFileName, i + 1);
-//         FILE *outputFile = fopen(outputFileName, "w");
-//         if (outputFile == NULL) {
-//             perror("Error creating output file");
-//             exit(EXIT_FAILURE);
-//         }
-
-//         for (size_t j = 0; j < numRows; j++) {
-//             fprintf(outputFile, "%d,%s,%d,%f\n", rows[j]->int1, rows[j]->string, rows[j]->int2, rows[j]->float1);
-//         }
-
-//         fclose(outputFile);
-//     }
-
-//     for (size_t i = 0; i < numRows; i++) {
-//         free(rows[i]);
-//     }
-//     free(rows);
-
-//     return 0;
-// }
-
+// Funzione di fusione per il merge sort
 void merge(void **base, size_t mid, size_t nitems, int (*compar)(const void *, const void*, enum SortType), enum SortType sortType) {
     size_t i = 0, j = mid, k = 0;
-    void **tmp = malloc(nitems * sizeof(void *));
+    void **tmp = malloc(nitems * sizeof(void *)); // Array temporaneo per le righe
 
+    // Unisce i due sotto-array ordinati
     while (i < mid && j < nitems) {
         if (compar(&base[i], &base[j], sortType) <= 0) {
-            tmp[k++] = base[i++];
+            tmp[k++] = base[i++]; // Aggiunge l'elemento dal primo sotto-array
         } else {
-            tmp[k++] = base[j++];
+            tmp[k++] = base[j++]; // Aggiunge l'elemento dal secondo sotto-array
         }
     }
 
+    // Copia gli elementi rimasti nel primo sotto-array
     while (i < mid) {
         tmp[k++] = base[i++];
     }
 
+    // Copia gli elementi rimasti nel secondo sotto-array
     while (j < nitems) {
         tmp[k++] = base[j++];
     }
 
+    // Copia gli elementi ordinati nell'array originale
     memcpy(base, tmp, nitems * sizeof(void *));
-    free(tmp);
+    free(tmp); // Libera la memoria temporanea
 }
 
+// Funzione principale del merge sort
 void merge_sort(void **base, size_t nitems, int (*compar)(const void *, const void*, enum SortType), enum SortType sortType) {
     if (nitems < 2) {
-        return;
+        return; // Caso base: se l'array ha meno di due elementi, è già ordinato
     }
 
-    size_t mid = nitems / 2;
+    size_t mid = nitems / 2; // Trova la metà dell'array
 
+    // Ordinamento ricorsivo sulla prima metà
     merge_sort(base, mid, compar, sortType);
+
+    // Ordinamento ricorsivo sulla seconda metà
     merge_sort(base + mid, nitems - mid, compar, sortType);
+
+    // Fusione delle due metà ordinate
     merge(base, mid, nitems, compar, sortType);
 }

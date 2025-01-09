@@ -1,5 +1,3 @@
-package Grafo;
-
 public class Edge<T> {
     private final T source;
     private final T destination;

@@ -1,5 +1,3 @@
-package Grafo;
-
 import java.io.IOException;
 import java.util.Collection;
 
